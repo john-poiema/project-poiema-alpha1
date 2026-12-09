@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora-cosmic-atomic:latest
+FROM quay.io/fedora-ostree-desktops/cosmic-atomic:latest
 
 # Copy Project Poiema system configuration files (sysctl, rpm-ostreed.conf)
 COPY system_files/ /
