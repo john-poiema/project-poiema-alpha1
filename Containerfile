@@ -1,11 +1,17 @@
-FROM quay.io/fedora-ostree-desktops/cosmic-atomic:latest
+# Allow build scripts to be referenced without being copied into the final image
+FROM scratch AS ctx
+COPY build_files /
+COPY system_files /system_files
 
-# Copy Project Poiema system configuration files (sysctl, rpm-ostreed.conf)
-COPY system_files/ /
+# Base Image
+FROM quay.io/fedora-ostree-desktops/cosmic-atomic:43
 
-# Copy and run build scripts
-COPY build_files/ /tmp/build_files/
-RUN chmod +x /tmp/build_files/build.sh && /tmp/build_files/build.sh && rm -rf /tmp/build_files
+### MODIFICATIONS
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build.sh
 
-# Validate bootc image layout
+### LINTING
 RUN bootc container lint
