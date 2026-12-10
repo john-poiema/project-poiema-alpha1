@@ -4,7 +4,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM quay.io/fedora-ostree-desktops/cosmic-atomic:43
+FROM quay.io/fedora-ostree-desktops/cosmic-atomic:45
 
 ### MODIFICATIONS
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
